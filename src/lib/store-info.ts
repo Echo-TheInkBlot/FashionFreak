@@ -5,6 +5,7 @@ export const STORE = {
   address: { street: "1054 S Oliver Ave", city: "Wichita", state: "KS", zip: "67218" },
   phone: "(316) 555-0142", // placeholder
   instagram: "fashionfreakwichita",
+  facebook: "https://www.facebook.com/p/Fashion-Freak-100092518275247/",
   opened: "July 2023",
   sizes: "XS to 6XL",
   // 0 = Sunday. Times are 24h "HH:MM".
