@@ -48,7 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee className="bg-ink text-sun font-display text-2xl" items={["Lick the screen", "One of one", "No restocks", "Donate or consign", "XS to 6XL", "Come find it in store"]} />
+      <Marquee className="bg-ink text-sun font-display text-2xl" items={["Lick the screen", "Repairs & alterations", "No restocks", "Donate or consign", "XS to 6XL", "Come find it in store"]} />
 
       {/* Vibe */}
       <section className="mx-auto max-w-6xl px-4 pt-24" aria-labelledby="vibe">

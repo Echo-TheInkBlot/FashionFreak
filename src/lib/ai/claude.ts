@@ -84,7 +84,7 @@ export function claudeProvider(client = new Anthropic()): AiProvider {
         if (img) content.push(img);
       }
       content.push({ type: "text", text:
-        "Which candidate is the SAME physical item as the photo to identify? Thrift items are one of a kind, so similar is not enough: " +
+        "Which candidate is the SAME physical item as the photo to identify? Most thrift items are unique, so similar is not enough: " +
         "compare print, color, material, cut and details. Confidence is your probability that best_match_id is that exact item. " +
         "If none match, set best_match_id to null and confidence to 0. Only use ids from the list above." });
       return ask(MatchSchema, "medium", content);

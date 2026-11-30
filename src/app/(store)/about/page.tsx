@@ -18,7 +18,7 @@ export default function About() {
           <p>
             We&apos;re an all-alternative thrift and consignment shop. Gothic, hippie, rave, festival and costume clothing,
             all under one roof, in sizes {STORE.sizes}. Everything is secondhand, handmade, or consigned by people in the
-            community, so most pieces are one of one.
+            community, so the racks change all the time.
           </p>
           <p>
             Come as you are, take your time, try on the loud thing. Nobody here will tell you it&apos;s too much.

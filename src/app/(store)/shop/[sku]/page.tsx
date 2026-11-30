@@ -47,7 +47,6 @@ export default async function ProductPage({ params }: Props) {
             {product.size && (<><dt className="uppercase tracking-wider text-sm">Size</dt><dd>{product.size}</dd></>)}
             {product.color && (<><dt className="uppercase tracking-wider text-sm">Color</dt><dd className="capitalize">{product.color}</dd></>)}
             <dt className="uppercase tracking-wider text-sm">Item</dt><dd className="tabular-nums">{product.sku}</dd>
-            {product.is_one_of_a_kind && (<><dt className="uppercase tracking-wider text-sm">Rarity</dt><dd>One of one. When it&apos;s gone, it&apos;s gone.</dd></>)}
           </dl>
 
           {product.tags.length > 0 && (
