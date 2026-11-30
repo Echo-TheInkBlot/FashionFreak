@@ -31,7 +31,7 @@ export default function Home() {
             {status.label} · {STORE.address.street}
           </p>
           <h1 className="drip-title mt-6 max-w-3xl md:max-w-[60%] text-[clamp(52px,9vw,116px)]">
-            Hot, wet paint &amp; hotter vintage
+            Hot threads for hotter freaks
           </h1>
           <p className="mt-6 max-w-xl rounded-[28px_28px_28px_8px] bg-ink px-5 py-4 text-lg font-semibold text-blush">
             Slip into something a little less comfortable. Gothic, hippie, rave and costume thrift from a shop
