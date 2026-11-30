@@ -15,7 +15,7 @@ export default async function ShopPage({ searchParams }: { searchParams: Promise
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-12">
-      <h1 className="drip-title text-[clamp(48px,8vw,96px)]">{filters.justIn ? "Just in" : "The racks"}</h1>
+      <h1 className="drip-title text-[clamp(48px,8vw,96px)]">The racks</h1>
       <p className="mt-4 max-w-xl font-semibold">
         Everything here is in the shop on Oliver right now. Most pieces are one of one, so if you love it, don&apos;t sleep on it.
       </p>

@@ -23,7 +23,7 @@ Design direction: **Lava Lips** (hot pink, molten lava-lamp blobs, floating lips
 
 | Page | Notes |
 | --- | --- |
-| `/` | Hero with live open/closed status, marquee, Just in grid, store vibe, donate/visit |
+| `/` | Hero with live open/closed status, marquee, store vibe, donate/visit |
 | `/shop` | Filters: category, size (understands ranges like XS-6X), color, max price, just in (14 days), search. Plain GET form, so it works without JavaScript |
 | `/shop/[sku]` | Photo, live status, details, "Ask about this item" and "Come find it in store" |
 | `/about`, `/visit`, `/contact` | Story (placeholder copy), real address and hours with today highlighted, map placeholder, demo contact form |

@@ -3,7 +3,6 @@ import { Logo } from "./Logo";
 
 const NAV = [
   { href: "/shop", label: "Shop" },
-  { href: "/shop?new=1", label: "Just in" },
   { href: "/about", label: "Our story" },
   { href: "/visit", label: "Visit" },
   { href: "/contact", label: "Contact" },
