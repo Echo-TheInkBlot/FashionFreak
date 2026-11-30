@@ -1,7 +1,4 @@
 import Link from "next/link";
-import { getPublicProducts } from "@/lib/catalog";
-import { isJustIn } from "@/lib/catalog-filters";
-import { ProductGrid } from "@/components/ProductCard";
 import { Marquee } from "@/components/Marquee";
 import { LogoBadge } from "@/components/Logo";
 import { STORE, openStatus } from "@/lib/store-info";
@@ -15,9 +12,7 @@ const VIBES = [
   { title: "Costume", text: "Horns, wigs and whatever the night calls for." },
 ];
 
-export default async function Home() {
-  const products = await getPublicProducts();
-  const justIn = products.filter((p) => isJustIn(p) && p.status === "available").slice(0, 8);
+export default function Home() {
   const status = openStatus();
 
   return (
@@ -43,7 +38,7 @@ export default async function Home() {
             that&apos;s way too hot for Kansas. Sizes {STORE.sizes}.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/shop?new=1" className="wobble rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-sun px-6 py-3.5 text-lg font-bold shadow-[4px_4px_0_var(--color-ink)]">
+            <Link href="/shop" className="wobble rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-sun px-6 py-3.5 text-lg font-bold shadow-[4px_4px_0_var(--color-ink)]">
               Get it while it&apos;s hot
             </Link>
             <Link href="/visit" className="rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-blush px-6 py-3.5 text-lg font-bold">
@@ -54,16 +49,6 @@ export default async function Home() {
       </section>
 
       <Marquee className="bg-ink text-sun font-display text-2xl" items={["Lick the screen", "One of one", "No restocks", "Donate or consign", "XS to 6XL", "Come find it in store"]} />
-
-      {/* Just in */}
-      <section className="mx-auto max-w-6xl px-4 pt-16" aria-labelledby="just-in">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="just-in" className="drip-title text-[clamp(40px,6vw,72px)]">Just in</h2>
-          <Link href="/shop?new=1" className="font-bold underline underline-offset-4">See everything new</Link>
-        </div>
-        <p className="mt-3 max-w-xl font-semibold">Most of these are one of one. When something sells, it flips to SOLD right here, live.</p>
-        <div className="mt-10"><ProductGrid products={justIn} /></div>
-      </section>
 
       {/* Vibe */}
       <section className="mx-auto max-w-6xl px-4 pt-24" aria-labelledby="vibe">
