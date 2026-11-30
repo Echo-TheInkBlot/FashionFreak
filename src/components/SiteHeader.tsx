@@ -15,10 +15,10 @@ export function SiteHeader() {
       <div className="mx-auto max-w-6xl px-4 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
         <Logo />
         <nav aria-label="Main">
-          <ul className="flex flex-wrap gap-x-1 gap-y-1 font-bold">
+          <ul className="flex flex-wrap gap-x-0 gap-y-1 text-[15px] font-bold sm:gap-x-1 sm:text-[17px]">
             {NAV.map((n) => (
               <li key={n.href}>
-                <Link href={n.href} className="inline-block rounded-full px-3 py-1.5 hover:bg-ink hover:text-sun transition-colors">
+                <Link href={n.href} className="inline-block rounded-full px-2 py-1.5 whitespace-nowrap sm:px-3 hover:bg-ink hover:text-sun transition-colors">
                   {n.label}
                 </Link>
               </li>
