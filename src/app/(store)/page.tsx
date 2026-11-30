@@ -41,7 +41,7 @@ export default function Home() {
             <Link href="/shop" className="wobble rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-sun px-6 py-3.5 text-lg font-bold shadow-[4px_4px_0_var(--color-ink)]">
               Get it while it&apos;s hot
             </Link>
-            <Link href="/visit" className="rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-blush px-6 py-3.5 text-lg font-bold">
+            <Link href="/about#visit" className="rounded-[40px_40px_40px_8px] border-[3px] border-ink bg-blush px-6 py-3.5 text-lg font-bold">
               Visit the shop
             </Link>
           </div>
@@ -75,7 +75,7 @@ export default function Home() {
         <div className="on-ink rounded-[36px] border-[3px] border-ink bg-ink p-8 text-blush">
           <h2 className="font-display text-4xl text-sun">Come touch the fabric</h2>
           <p className="mt-3">{STORE.address.street}, Wichita. Open Monday to Saturday from noon, closed Sundays.</p>
-          <Link href="/visit" className="mt-5 inline-block font-bold text-sun underline underline-offset-4">Hours &amp; directions</Link>
+          <Link href="/about#visit" className="mt-5 inline-block font-bold text-sun underline underline-offset-4">Hours &amp; directions</Link>
         </div>
       </section>
     </>

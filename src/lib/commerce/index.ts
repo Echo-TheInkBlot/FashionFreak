@@ -20,7 +20,7 @@ const inStore: CheckoutProvider = {
   id: "in_store",
   actionsFor: (p) => [
     { label: "Ask about this item", href: `/contact?item=${encodeURIComponent(p.sku)}`, kind: "primary" },
-    { label: "Come find it in store", href: "/visit", kind: "secondary" },
+    { label: "Come find it in store", href: "/about#visit", kind: "secondary" },
   ],
 };
 

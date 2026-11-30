@@ -23,10 +23,10 @@ Design direction: **Lava Lips** (hot pink, molten lava-lamp blobs, floating lips
 
 | Page | Notes |
 | --- | --- |
-| `/` | Hero with live open/closed status, marquee, store vibe, donate/visit |
+| `/` | Hero with live open/closed status, marquee, store vibe, donate/visit (links to About) |
 | `/shop` | Filters: category, size (understands ranges like XS-6X), color, max price, just in (14 days), search. Plain GET form, so it works without JavaScript |
 | `/shop/[sku]` | Photo, live status, details, "Ask about this item" and "Come find it in store" |
-| `/about`, `/visit`, `/contact` | Story (placeholder copy), real address and hours with today highlighted, map placeholder, demo contact form |
+| `/about`, `/contact` | Story (placeholder copy) plus real address and hours with today highlighted, map placeholder, demo contact form |
 
 - Live status: `src/components/LiveInventory.tsx` merges Realtime updates into every card. Cards show In stock / Only 1 left / Sold with a SOLD stamp, and disappear once past `sold_visible_days` or if staff hide them.
 - Logo: the shop's skull badge in `public/brand/` (header, footer, hero, site icon, social preview). Store details live in `src/lib/store-info.ts` (address and hours from public listings; phone is a placeholder).
