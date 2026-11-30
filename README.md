@@ -78,6 +78,8 @@ In app code, the only way in is `src/lib/inventory/service.ts` (`recordSale`, `r
 | `ANTHROPIC_MODEL` | Optional model override | Default `claude-opus-5-5` |
 | `SQUARE_ENVIRONMENT`, `SQUARE_ACCESS_TOKEN`, `SQUARE_LOCATION_ID` | Square sync | Square Developer Dashboard > your app > Credentials / Locations |
 | `SQUARE_WEBHOOK_SIGNATURE_KEY`, `SQUARE_WEBHOOK_URL` | Sales on the iPad updating the site | Square Developer Dashboard > Webhooks |
+| `OWNER_EMAIL`, `RESEND_API_KEY` | Emailing the owner about each service booking | The owner's inbox, and an API key from resend.com |
+| `APPOINTMENTS_FROM_EMAIL` | Optional sender address for booking emails | An address on a domain verified in Resend |
 | `CRON_SECRET` | Protects the nightly Square check | Any long random string |
 | `NEXT_PUBLIC_SITE_URL` | Link previews once you have a domain | e.g. `https://fashionfreakwichita.com` |
 
@@ -104,6 +106,7 @@ Prices as of late 2026; check each provider's pricing page before committing.
 | Supabase | $0 (Free; pauses after a week with no visits) | $25 (Pro: no pausing, daily backups, 8 GB database, 100 GB photo storage) |
 | Claude API | $0 without a key | About $20 for 200 new listings and 100 photo lookups (about 3¢ per draft, 10 to 20¢ per lookup) |
 | Square API | $0 | $0 (normal Square card fees are unchanged) |
+| Resend (booking emails) | $0 | $0 (free up to 3,000 emails a month) |
 | Domain | none | about $1 a month ($12 to $20 a year) |
 | **Total** | **$0** | **about $65 a month** |
 
@@ -156,3 +159,17 @@ Code: `src/lib/ai/`. Tests: `tests/ai.test.ts`.
 - **No `ANTHROPIC_API_KEY`?** The demo uses a simulated responder, and every screen says "Simulated". A demo toggle switches between a sure and an unsure match so both screens can be shown.
 
 **Rough Claude cost** (Opus 5.5 at $4 / $20 per million input / output tokens): about 3¢ per listing draft, and 10 to 20¢ per photo lookup (one photo plus up to 8 candidate photos; picking the category first skips the extra draft step). 200 new items and 100 photo lookups a month comes to about $20.
+
+## Repairs & services bookings (`/services`)
+Customers book a drop-off for repairs (hems, straps, buttons, clasps, patches), alterations, steam pressing and de-linting, heat-pressed lettering, embroidery, or a plain drop-off with notes.
+
+- **Drop-off:** 30-minute slots while the shop is open (Monday to Saturday, from opening until 30 minutes before close), up to 60 days ahead. Same-day slots must be at least 30 minutes away.
+- **Try-on:** a checkbox for items that need sizing, so staff plan time to pin and fit.
+- **Pick-up:** 2 to 3 business days after drop-off (business days are the days the shop is open). Customers can tick "I need more time" and pick a later date.
+- **Owner email:** every booking is emailed to `OWNER_EMAIL` through Resend, with reply-to set to the customer. If email isn't set up or fails, the booking is still saved and the staff app shows why it wasn't emailed.
+- **Staff app > Appointments:** upcoming bookings in drop-off order (today's highlighted), with status: requested, confirmed, ready for pick-up, picked up, cancelled.
+- **Storage:** `appointments` table (`supabase/migrations/0003_appointments.sql`). The public can't read it; the booking form writes with the service-role key on the server. Demo mode keeps bookings in memory.
+- **Spam:** a hidden honeypot field and at most 5 bookings per visitor per hour.
+- Resend's test sender only delivers to the email address on your Resend account. To email anyone else, verify the shop's domain in Resend and set `APPOINTMENTS_FROM_EMAIL`.
+
+Code: `src/lib/appointments/`. Tests: `tests/appointments.test.ts` and block 10 of the database tests.
