@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 // Accessibility smoke test: `npm run build && npx next start -p 3100`, then `node scripts/a11y-check.cjs`.
 const { chromium } = require("playwright");
 const { AxeBuilder } = require("@axe-core/playwright");
@@ -5,8 +6,8 @@ const { AxeBuilder } = require("@axe-core/playwright");
 (async () => {
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3100";
-const PAGES = ["/", "/shop", "/shop/FF-LV7DRS", "/shop/FF-VLVKMN", "/about", "/visit", "/contact",
-  "/admin", "/admin/items", "/admin/items/new", "/admin/sell-by-photo", "/admin/activity", "/admin/labels", "/admin/square"];
+const PAGES = ["/", "/services", "/shop", "/shop/FF-LV7DRS", "/shop/FF-VLVKMN", "/about", "/visit", "/contact",
+  "/admin", "/admin/items", "/admin/items/new", "/admin/sell-by-photo", "/admin/appointments", "/admin/activity", "/admin/labels", "/admin/square"];
 
 const browser = await chromium.launch();
 let failed = 0;

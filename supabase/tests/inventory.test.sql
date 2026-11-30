@@ -111,4 +111,28 @@ do $$ begin
   assert (select quantity from products where sku = 'FF-CHRCRS') = 1, 'square sale failed';
 end $$;
 reset role;
+-- 10. Appointments: the server writes bookings with the service role; the public can't read them; staff can read and update.
+set role service_role; select set_config('request.jwt.claims', '{"role":"service_role"}', false);
+insert into appointments (name, email, services, details, dropoff_date, dropoff_time, pickup_earliest, pickup_latest)
+  values ('Raven', 'raven@example.com', array['repair'], 'Fix strap', '2026-12-01', '14:30', '2026-12-03', '2026-12-04');
+reset role;
+set role anon; select set_config('request.jwt.claims', '{"role":"anon"}', false);
+do $$ begin
+  assert (select count(*) from appointments) = 0, 'public can read appointments';
+  begin insert into appointments (name, email, services, details, dropoff_date, dropoff_time, pickup_earliest, pickup_latest)
+    values ('x', 'x@x.x', array['repair'], 'xxxxx', '2026-12-01', '14:30', '2026-12-03', '2026-12-04');
+    raise exception 'public wrote an appointment directly';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"role":"authenticated","sub":"22222222-2222-2222-2222-222222222222"}', false);
+do $$ begin assert (select count(*) from appointments) = 0, 'non-staff can read appointments'; end $$;
+reset role;
+set role authenticated; select set_config('request.jwt.claims', '{"role":"authenticated","sub":"11111111-1111-1111-1111-111111111111"}', false);
+do $$ begin
+  assert (select count(*) from appointments) = 1, 'staff cannot read appointments';
+  update appointments set status = 'confirmed';
+  assert (select status from appointments) = 'confirmed', 'staff cannot update status';
+end $$;
+reset role;
 select 'ALL DATABASE TESTS PASSED' as result;
