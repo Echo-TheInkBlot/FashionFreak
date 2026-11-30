@@ -39,7 +39,6 @@ export function ProductCard({ product: initial, index = 0 }: { product: Product;
         <div className="mt-2 flex flex-wrap items-center gap-2 px-1 pb-1 text-sm">
           <StatusBadge status={status} />
           {product.size && <span className="font-semibold">Size {product.size}</span>}
-          {product.is_one_of_a_kind && !sold && <span className="font-semibold">· One of one</span>}
         </div>
       </Link>
     </li>
