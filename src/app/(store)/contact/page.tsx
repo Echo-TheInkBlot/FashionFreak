@@ -18,6 +18,10 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
             <h2 className="text-sm font-bold uppercase tracking-wider">Instagram</h2>
             <a className="font-display text-2xl underline underline-offset-4" href={`https://www.instagram.com/${STORE.instagram}/`} target="_blank" rel="noreferrer">@{STORE.instagram}</a>
           </div>
+          <div className="rounded-3xl border-[3px] border-ink bg-orange p-5">
+            <h2 className="text-sm font-bold uppercase tracking-wider">Facebook</h2>
+            <a className="font-display text-2xl underline underline-offset-4" href={STORE.facebook} target="_blank" rel="noreferrer">Fashion Freak</a>
+          </div>
           <div className="rounded-3xl border-[3px] border-ink bg-blush p-5">
             <h2 className="text-sm font-bold uppercase tracking-wider">Phone</h2>
             <p className="font-display text-2xl tabular-nums">{STORE.phone}</p>

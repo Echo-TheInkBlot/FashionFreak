@@ -15,7 +15,10 @@ export function SiteFooter() {
           <h2 className="font-bold text-sun uppercase tracking-widest text-sm">Find us</h2>
           <p className="mt-2"><a className="underline underline-offset-4" href={mapsUrl} target="_blank" rel="noreferrer">{fullAddress}</a></p>
           <p className="mt-1">
-            <a className="underline underline-offset-4" href={`https://www.instagram.com/${STORE.instagram}/`} target="_blank" rel="noreferrer">@{STORE.instagram}</a>
+            <a className="underline underline-offset-4" href={`https://www.instagram.com/${STORE.instagram}/`} target="_blank" rel="noreferrer">Instagram @{STORE.instagram}</a>
+          </p>
+          <p className="mt-1">
+            <a className="underline underline-offset-4" href={STORE.facebook} target="_blank" rel="noreferrer">Facebook: Fashion Freak</a>
           </p>
         </div>
         <div>
